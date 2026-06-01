@@ -1,0 +1,155 @@
+@UserManagementAPI_HostAddress = http://localhost:5140
+@AuthToken = your-token-here
+
+### Get all active users
+GET {{UserManagementAPI_HostAddress}}/api/users
+Accept: application/json
+Authorization: Bearer {{AuthToken}}
+
+###
+
+### Get all users including inactive
+GET {{UserManagementAPI_HostAddress}}/api/users?includeInactive=true
+Accept: application/json
+Authorization: Bearer {{AuthToken}}
+
+###
+
+### Get user by ID
+GET {{UserManagementAPI_HostAddress}}/api/users/1
+Accept: application/json
+Authorization: Bearer {{AuthToken}}
+
+###
+
+### Create a new user
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{AuthToken}}
+
+{
+  "firstName": "Sarah",
+  "lastName": "Williams",
+  "email": "sarah.williams@techhive.com",
+  "phoneNumber": "+1-555-0103",
+  "department": "Marketing",
+  "jobTitle": "Marketing Director",
+  "hireDate": "2024-01-15"
+}
+
+###
+
+### Create another user
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{AuthToken}}
+
+{
+  "firstName": "Robert",
+  "lastName": "Brown",
+  "email": "robert.brown@techhive.com",
+  "phoneNumber": "+1-555-0104",
+  "department": "Finance",
+  "jobTitle": "Financial Analyst",
+  "hireDate": "2024-02-01"
+}
+
+###
+
+### Update user (partial update)
+PUT {{UserManagementAPI_HostAddress}}/api/users/1
+Content-Type: application/json
+Authorization: Bearer {{AuthToken}}
+
+{
+  "jobTitle": "Lead Software Engineer",
+  "department": "Engineering"
+}
+
+###
+
+### Update user (full update)
+PUT {{UserManagementAPI_HostAddress}}/api/users/2
+Content-Type: application/json
+Authorization: Bearer {{AuthToken}}
+
+{
+  "firstName": "Jane",
+  "lastName": "Smith-Anderson",
+  "email": "jane.smith@techhive.com",
+  "phoneNumber": "+1-555-0101",
+  "department": "Human Resources",
+  "jobTitle": "Senior HR Manager",
+  "hireDate": "2021-06-10",
+  "isActive": true
+}
+
+###
+
+### Deactivate user (soft delete)
+PATCH {{UserManagementAPI_HostAddress}}/api/users/3/deactivate
+Authorization: Bearer {{AuthToken}}
+
+###
+
+### Activate user
+PATCH {{UserManagementAPI_HostAddress}}/api/users/3/activate
+Authorization: Bearer {{AuthToken}}
+
+###
+
+### Delete user permanently
+DELETE {{UserManagementAPI_HostAddress}}/api/users/4
+Authorization: Bearer {{AuthToken}}
+
+###
+
+### Test validation - Missing required fields
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{AuthToken}}
+
+{
+  "firstName": "Test",
+  "email": "test@techhive.com"
+}
+
+###
+
+### Test validation - Invalid email format
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{AuthToken}}
+
+{
+  "firstName": "Test",
+  "lastName": "User",
+  "email": "invalid-email",
+  "department": "IT",
+  "jobTitle": "Developer",
+  "hireDate": "2024-01-01"
+}
+
+###
+
+### Test validation - Duplicate email
+POST {{UserManagementAPI_HostAddress}}/api/users
+Content-Type: application/json
+Authorization: Bearer {{AuthToken}}
+
+{
+  "firstName": "Duplicate",
+  "lastName": "User",
+  "email": "john.doe@techhive.com",
+  "department": "IT",
+  "jobTitle": "Developer",
+  "hireDate": "2024-01-01"
+}
+
+###
+
+### Test 404 - Non-existent user
+GET {{UserManagementAPI_HostAddress}}/api/users/999
+Accept: application/json
+
+###
